@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mounir — algorithmic trading, built and taught</title>
+<meta name="description" content="I build trading algorithms and teach traders to build theirs.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%230b0b0c%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-family=%27monospace%27 font-size=%2716%27 text-anchor=%27middle%27 fill=%27%23ededea%27%3EM%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="../shared/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../shared/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+  .hero {
+    position: relative;
+    min-height: clamp(620px, calc(100svh - 72px), 900px);
+    display: flex; flex-direction: column;
+  }
+  .stage {
+    position: relative; flex: 1;
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px;
+    align-items: center;
+    padding: 0 var(--gutter) 88px;
+  }
+  .copy { grid-column: 1 / span 6; position: relative; z-index: 2; padding-top: 24px; }
+  .copy .path { margin-bottom: 28px; }
+  .prompt { margin-bottom: 18px; }
+  .name {
+    font: 500 clamp(56px, 7.4vw, 112px)/0.94 var(--font-sans);
+    letter-spacing: -0.038em;
+    margin-left: -0.05em;
+    text-wrap: balance;
+  }
+  .name .ph { font-weight: 400; }
+  .line {
+    margin-top: 32px; max-width: 24ch;
+    font: 400 clamp(19px, 1.6vw, 23px)/1.38 var(--font-sans); letter-spacing: -0.012em;
+    color: var(--ink-2);
+  }
+  .line strong { font-weight: 400; color: var(--ink); }
+  .actions { display: flex; gap: 12px; margin-top: 40px; flex-wrap: wrap; }
+  .hint { margin-top: 22px; display: flex; align-items: center; gap: 8px; font: 400 12px/1 var(--font-mono); color: var(--ink-3); }
+
+  .art {
+    position: absolute; z-index: 1; margin: 0;
+    top: 8px; bottom: 72px; right: 0;
+    left: calc(var(--gutter) + (100% - 2 * var(--gutter)) * 0.47);
+  }
+  .art canvas {
+    width: 100%; height: 100%;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 100%);
+            mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 100%);
+  }
+  .art-cap {
+    position: absolute; z-index: 2; left: 10%; bottom: -34px; margin: 0;
+  }
+  .corner { position: absolute; z-index: 2; left: var(--gutter); bottom: 32px; }
+
+  .nav-cmd {
+    display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 8px 0 10px;
+    border: 1px solid var(--line); border-radius: var(--radius); background: none; cursor: pointer;
+    font: 400 13px/1 var(--font-mono); color: var(--ink-3);
+    transition: border-color .2s, color .2s, background-color .2s;
+  }
+  .nav-cmd:hover { color: var(--ink); border-color: var(--line-strong); background: var(--bg-hover); }
+  .nav-menu { display: none; }
+
+  @media (max-width: 960px) {
+    .copy { grid-column: 1 / -1; }
+    .art { left: 30%; opacity: .55; }
+  }
+  @media (max-width: 720px) {
+    .hero { min-height: auto; }
+    .stage { display: block; padding: 8px var(--gutter) 0; }
+    .copy { padding-top: 16px; }
+    .copy .path { margin-bottom: 20px; }
+    .prompt { font-size: 14px; margin-bottom: 14px; }
+    .name { font-size: clamp(48px, 15vw, 64px); }
+    .line { margin-top: 22px; font-size: 18px; }
+    .actions { flex-direction: column; margin-top: 28px; gap: 10px; }
+    .actions .btn { width: 100%; justify-content: flex-start; }
+    .hint { display: none; }
+    .art {
+      position: relative; inset: auto; opacity: 1; height: 232px; margin: 36px calc(-1 * var(--gutter)) 0 calc(-1 * var(--gutter));
+    }
+    .art canvas {
+      -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+              mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+    }
+    .art-cap { position: absolute; left: var(--gutter); bottom: -30px; }
+    .art { margin-bottom: 64px; }
+    .corner { display: none; }
+    .nav-cmd { display: none; }
+    .nav > nav { display: none; }
+    .nav-menu { display: inline-flex; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" data-enter="0">
+  <a class="brand" href="#top" aria-label="Mounir, home"><span class="mark" aria-hidden="true">M</span>mounir</a>
+  <nav aria-label="Primary">
+    <ul class="nav-links">
+      <li><a href="#about">about</a></li>
+      <li><a href="#content">content</a></li>
+      <li><a href="#learn">learn</a></li>
+      <li><a href="#partners">partners</a></li>
+      <li><a href="#blog">blog</a></li>
+    </ul>
+  </nav>
+  <div class="nav-end">
+    <button class="nav-cmd" type="button" data-palette aria-label="Open command menu">jump to <span class="kbd">⌘K</span></button>
+    <button class="btn btn--ghost btn--sm nav-menu" type="button" data-palette aria-haspopup="dialog">menu</button>
+    <a class="btn btn--ghost btn--sm" href="#newsletter">join</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-name">
+    <div class="stage">
+      <div class="copy">
+        <p class="prompt" aria-hidden="true"><span class="host">guest@unbiased</span>:~/home<span class="sigil">$</span> <span class="cmd" id="cmd">whoami</span><span class="cursor"></span></p>
+        <h1 class="name" id="hero-name" data-decode>Mounir<br><span class="ph">[surname]</span></h1>
+        <p class="line" data-enter><strong>I build trading algorithms</strong> and teach traders to build theirs.</p>
+        <div class="actions" data-enter>
+          <a class="btn btn--primary" href="https://www.youtube.com/results?search_query=goshawk+trades" rel="noopener" title="Placeholder link: a YouTube search until the channel URL is confirmed"><span class="caret" aria-hidden="true">&gt;</span>watch on youtube<span class="tail" aria-hidden="true"></span></a>
+          <a class="btn btn--ghost" href="#newsletter"><span class="caret" aria-hidden="true">&gt;</span>get the newsletter<span class="tail" aria-hidden="true"></span></a>
+        </div>
+      </div>
+
+      <figure class="art" aria-label="ASCII candlestick chart drawing itself. Synthetic data, for illustration.">
+        <canvas id="candles"></canvas>
+        <figcaption class="fig art-cap" data-enter><b>fig.01</b> candles.txt <span class="sep">·</span> <span>synthetic data, illustrative</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="next reveal" aria-label="Next section">
+    <p class="path">~/proof</p>
+    <p class="path">numbers, worked-with and Clear Street come next, once the hero is picked</p>
+  </section>
+</main>
+
+<dialog class="palette" id="palette" aria-label="Command menu">
+  <div class="palette-field"><span class="sigil" aria-hidden="true">$</span><input type="text" placeholder="cd ~/…  where to?" aria-label="Search sections" autocomplete="off"></div>
+  <ul class="palette-list" role="listbox">
+    <li><a href="https://www.youtube.com/results?search_query=goshawk+trades" role="option">Watch on YouTube <span class="p">~/youtube</span></a></li>
+    <li><a href="#newsletter" role="option">Get the newsletter <span class="p">~/newsletter</span></a></li>
+    <li><a href="#about" role="option">About <span class="p">~/about</span></a></li>
+    <li><a href="#content" role="option">Latest videos <span class="p">~/content</span></a></li>
+    <li><a href="#learn" role="option">Learn: free and paid <span class="p">~/learn</span></a></li>
+    <li><a href="#partners" role="option">Partners and sponsors <span class="p">~/partners</span></a></li>
+    <li><a href="#blog" role="option">Writing <span class="p">~/blog</span></a></li>
+    <li><a href="#agency" role="option">Agency work <span class="p">~/agency</span></a></li>
+  </ul>
+  <div class="palette-foot"><span>↑↓ move</span><span>↵ open</span><span>esc close</span></div>
+</dialog>
+
+<script src="../shared/core.js"></script>
+<script src="../shared/ascii.js"></script>
+<script>
+  (function () {
+    const reduced = UT.reduced();
+    UT.reviewBar();
+    UT.palette(document.getElementById("palette"), [...document.querySelectorAll("[data-palette]")]);
+    UT.reveals();
+
+    const scene = ASCII.candles(document.getElementById("candles"), {
+      size: window.innerWidth < 720 ? 11 : 13, body: 3, gap: 2, seed: 11, rightPad: 1, ageFloor: window.innerWidth < 720 ? 0.55 : 0.35,
+    });
+    window.addEventListener("ut:theme", () => scene.retheme());
+    scene.ready.then(() => {
+      if (reduced) { scene.finish(); return; }
+      setTimeout(() => UT.loop(document.getElementById("candles"), scene.frame, 30), 350);
+    });
+
+    // Load sequence: nav, then `whoami` types, the name decodes, copy settles.
+    UT.enter(".nav");
+    UT.type(document.getElementById("cmd"), "whoami", { delay: 250 })
+      .then(() => UT.decode(document.getElementById("hero-name"), { delay: 60 }));
+    UT.enter(".copy [data-enter], .art-cap", 900);
+  })();
+</script>
+</body>
+</html>

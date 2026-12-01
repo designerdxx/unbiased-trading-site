@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mounir — algorithmic trading, built and taught</title>
+<meta name="description" content="I build trading algorithms and teach traders to build theirs.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%230b0b0c%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-family=%27monospace%27 font-size=%2716%27 text-anchor=%27middle%27 fill=%27%23ededea%27%3EM%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="../shared/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../shared/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../shared/img/placeholder-portrait.jpg" as="image">
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+  @property --r { syntax: "<length>"; inherits: true; initial-value: 0px; }
+
+  .hero {
+    min-height: clamp(660px, calc(100svh - 72px), 900px);
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px;
+    padding: 8px var(--gutter) 40px;
+  }
+
+  /* Portrait: a filed document. ASCII on canvas over the photo; the photo shows through a growing circle. */
+  .portrait {
+    grid-column: 1 / span 5; position: relative; margin: 0;
+    min-height: 560px; height: 100%;
+    --x: 50%; --y: 40%;
+    transition: --r 1.25s cubic-bezier(0.45, 0, 0.25, 1);
+    cursor: crosshair;
+  }
+  .portrait .frame { position: absolute; inset: 28px 0 28px 0; overflow: hidden; border-radius: 2px; }
+  .portrait canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .portrait img.src { display: none; }
+  .portrait #photo {
+    -webkit-mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), #000 0 96%, transparent 100%);
+            mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), #000 0 96%, transparent 100%);
+  }
+  .portrait #ascii-portrait {
+    -webkit-mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), transparent 0 96%, #000 100%);
+            mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), transparent 0 96%, #000 100%);
+  }
+  .portrait.revealed { --r: var(--rmax, 1000px); }
+  .meta { position: absolute; font: 400 12px/1.5 var(--font-mono); color: var(--ink-3); }
+  .meta b { font-weight: 400; color: var(--ink-2); }
+  .meta.tl { top: 0; left: 0; } .meta.tr { top: 0; right: 0; text-align: right; }
+  .meta.bl { bottom: 0; left: 0; } .meta.br { bottom: 0; right: 0; }
+  .reveal-btn {
+    background: none; border: 0; padding: 0; cursor: pointer;
+    font: inherit; color: var(--ink-2); text-decoration: underline; text-decoration-color: var(--ink-4); text-underline-offset: 4px;
+  }
+  .reveal-btn:hover { color: var(--ink); text-decoration-color: var(--accent); }
+
+  .copy { grid-column: 7 / -1; align-self: center; padding: 24px 0 8px; }
+  .copy .path { margin-bottom: 24px; }
+  .prompt { margin-bottom: 16px; }
+  .name { font: 500 clamp(52px, 6.2vw, 92px)/0.95 var(--font-sans); letter-spacing: -0.036em; margin-left: -0.045em; }
+  .name .ph { font-weight: 400; color: var(--ink-3); }
+  .line {
+    margin-top: 26px; max-width: 26ch;
+    font: 400 clamp(19px, 1.55vw, 22px)/1.38 var(--font-sans); letter-spacing: -0.012em; color: var(--ink-2);
+  }
+  .line strong { font-weight: 400; color: var(--ink); }
+  .actions { display: flex; gap: 12px; margin-top: 34px; flex-wrap: wrap; }
+
+  .book { margin: 52px 0 0; max-width: 520px; }
+  .copy .book-head { display: grid; grid-template-columns: 9ch 1fr auto; font-size: 12px; padding-bottom: 8px; margin-bottom: 4px; border-bottom: 1px solid var(--line); }
+  .book canvas { width: 100%; height: 188px; }
+  .book .fig { margin-top: 10px; }
+
+  .nav-menu { display: none; }
+  @media (max-width: 960px) {
+    .portrait { grid-column: 1 / span 6; }
+    .copy { grid-column: 7 / -1; }
+  }
+  @media (max-width: 720px) {
+    .nav > nav { display: none; }
+    .nav-menu { display: inline-flex; }
+    .hero { display: flex; flex-direction: column; min-height: auto; padding-top: 4px; }
+    .portrait { min-height: 0; height: 318px; }
+    .portrait .frame { inset: 24px 0 24px 0; }
+    .meta.br { display: none; }
+    .copy { padding-top: 26px; }
+    .prompt { font-size: 14px; margin-bottom: 12px; }
+    .name { font-size: clamp(46px, 14vw, 60px); }
+    .line { margin-top: 18px; font-size: 18px; }
+    .actions { flex-direction: column; margin-top: 26px; gap: 10px; }
+    .actions .btn { width: 100%; }
+    .book { margin-top: 40px; }
+    .book-head { font-size: 11px; }
+    .book canvas { height: 164px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .portrait { transition: none; } }
+  :root[data-motion="reduced"] .portrait { transition: none; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" data-enter="0">
+  <a class="brand" href="#top" aria-label="Mounir, home"><span class="mark" aria-hidden="true">M</span>mounir</a>
+  <nav aria-label="Primary">
+    <ul class="nav-links">
+      <li><a href="#about">about</a></li>
+      <li><a href="#content">content</a></li>
+      <li><a href="#learn">learn</a></li>
+      <li><a href="#partners">partners</a></li>
+      <li><a href="#blog">blog</a></li>
+    </ul>
+  </nav>
+  <div class="nav-end"><button class="btn btn--ghost btn--sm nav-menu" type="button" data-palette aria-haspopup="dialog">menu</button><a class="btn btn--ghost btn--sm" href="#newsletter">join</a></div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-name">
+    <figure class="portrait" id="portrait">
+      <div class="frame">
+        <img class="src" src="../shared/img/placeholder-portrait.jpg" alt="" width="814" height="1092">
+        <canvas id="photo" role="img" aria-label="Placeholder portrait, to be replaced with a photo of Mounir"></canvas>
+        <canvas id="ascii-portrait" aria-hidden="true"></canvas>
+      </div>
+      <p class="meta tl"><b>fig.01</b> subject</p>
+      <p class="meta tr">placeholder photo</p>
+      <p class="meta bl"><button class="reveal-btn" type="button" id="reveal" aria-pressed="false" aria-controls="portrait">show photo</button></p>
+      <p class="meta br">dubai · utc+4</p>
+    </figure>
+
+    <div class="copy">
+      <p class="prompt" aria-hidden="true"><span class="host">guest@unbiased</span>:~/home<span class="sigil">$</span> <span class="cmd" id="cmd">whoami</span><span class="cursor"></span></p>
+      <h1 class="name" id="hero-name" data-decode>Mounir <span class="ph">[surname]</span></h1>
+      <p class="line" data-enter><strong>I build trading algorithms</strong> and teach traders to build theirs.</p>
+      <div class="actions" data-enter>
+        <a class="btn btn--primary" href="https://www.youtube.com/results?search_query=goshawk+trades" rel="noopener" title="Placeholder link: a YouTube search until the channel URL is confirmed"><span class="caret" aria-hidden="true">&gt;</span>watch on youtube<span class="tail" aria-hidden="true"></span></a>
+        <a class="btn btn--ghost" href="#newsletter"><span class="caret" aria-hidden="true">&gt;</span>get the newsletter<span class="tail" aria-hidden="true"></span></a>
+      </div>
+
+      <figure class="book" data-enter aria-label="ASCII order book, sizes changing slowly. Synthetic instrument, for illustration.">
+        <div class="book-head path"><span>price</span><span>depth</span><span>size</span></div>
+        <canvas id="book"></canvas>
+        <figcaption class="fig"><b>fig.02</b> book.txt <span class="sep">·</span> <span>synthetic instrument, not a live market</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="next reveal" aria-label="Next section">
+    <p class="path">~/proof</p>
+    <p class="path">numbers, worked-with and Clear Street come next, once the hero is picked</p>
+  </section>
+</main>
+
+<dialog class="palette" id="palette" aria-label="Command menu">
+  <div class="palette-field"><span class="sigil" aria-hidden="true">$</span><input type="text" placeholder="cd ~/…  where to?" aria-label="Search sections" autocomplete="off"></div>
+  <ul class="palette-list" role="listbox">
+    <li><a href="https://www.youtube.com/results?search_query=goshawk+trades" role="option">Watch on YouTube <span class="p">~/youtube</span></a></li>
+    <li><a href="#newsletter" role="option">Get the newsletter <span class="p">~/newsletter</span></a></li>
+    <li><a href="#about" role="option">About <span class="p">~/about</span></a></li>
+    <li><a href="#content" role="option">Latest videos <span class="p">~/content</span></a></li>
+    <li><a href="#learn" role="option">Learn: free and paid <span class="p">~/learn</span></a></li>
+    <li><a href="#partners" role="option">Partners and sponsors <span class="p">~/partners</span></a></li>
+    <li><a href="#blog" role="option">Writing <span class="p">~/blog</span></a></li>
+    <li><a href="#agency" role="option">Agency work <span class="p">~/agency</span></a></li>
+  </ul>
+  <div class="palette-foot"><span>↑↓ move</span><span>↵ open</span><span>esc close</span></div>
+</dialog>
+
+<script src="../shared/core.js"></script>
+<script src="../shared/ascii.js"></script>
+<script>
+  (function () {
+    const reduced = UT.reduced();
+    const mode = UT.params.get("portrait") || UT.store.get("portrait") || "ascii";
+    const seg = (v, l) => `<button type="button" data-opt="${v}" aria-pressed="${v === mode}">${l}</button>`;
+    UT.reviewBar({ extra: `<span class="lbl">portrait</span><span class="seg">${seg("ascii", "ascii")}${seg("halftone", "halftone")}</span>` });
+    UT.reveals();
+    UT.palette(document.getElementById("palette"), [...document.querySelectorAll("[data-palette]")]);
+
+    // Portrait: still ASCII, resolves to the photo from wherever the pointer enters.
+    const fig = document.getElementById("portrait");
+    const img = fig.querySelector("img");
+    const pic = ASCII.portrait(document.getElementById("ascii-portrait"), img, { size: window.innerWidth < 720 ? 6.5 : 7.5, mode, zoom: 1.55, fx: 0.46, fy: 0.55, photo: document.getElementById("photo") });
+    const btn = document.getElementById("reveal");
+    // The circle only needs to reach the corner farthest from where the pointer entered.
+    function setOrigin(e) {
+      const r = fig.querySelector(".frame").getBoundingClientRect();
+      const x = Math.min(Math.max(e.clientX - r.left, 0), r.width), y = Math.min(Math.max(e.clientY - r.top, 0), r.height);
+      const far = Math.max(Math.hypot(x, y), Math.hypot(r.width - x, y), Math.hypot(x, r.height - y), Math.hypot(r.width - x, r.height - y));
+      fig.style.setProperty("--rmax", far + 4 + "px");
+      fig.style.setProperty("--x", x + "px");
+      fig.style.setProperty("--y", y + "px");
+    }
+    function show(on) { fig.classList.toggle("revealed", on); btn.setAttribute("aria-pressed", on); btn.textContent = on ? "show ascii" : "show photo"; }
+    fig.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { setOrigin(e); show(true); } });
+    fig.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") { setOrigin(e); show(false); } });
+    fig.addEventListener("click", (e) => { if (e.target === btn) return; if (e.pointerType !== "mouse") { setOrigin(e); show(!fig.classList.contains("revealed")); } });
+    btn.addEventListener("click", () => { const r = fig.querySelector(".frame").getBoundingClientRect(); setOrigin({ clientX: r.left + r.width / 2, clientY: r.top + r.height * 0.4 }); show(!fig.classList.contains("revealed")); });
+
+    const book = ASCII.orderbook(document.getElementById("book"), { size: window.innerWidth < 720 ? 11 : 12, seed: 9 });
+    window.addEventListener("ut:theme", () => { pic.retheme(); book.retheme(); });
+    ["ascii", "halftone"].forEach((m) => window.addEventListener("ut:opt:" + m, () => {
+      UT.store.set("portrait", m); pic.setMode(m);
+      document.querySelectorAll(".review [data-opt]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.opt === m));
+    }));
+    book.ready.then(() => {
+      if (reduced) { book.finish(); return; }
+      setTimeout(() => UT.loop(document.getElementById("book"), book.frame, 20), 1200);
+    });
+
+    UT.enter(".nav");
+    UT.type(document.getElementById("cmd"), "whoami", { delay: 250 })
+      .then(() => UT.decode(document.getElementById("hero-name"), { delay: 60 }));
+    UT.enter(".copy [data-enter]", 900);
+  })();
+</script>
+</body>
+</html>

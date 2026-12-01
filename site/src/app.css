@@ -1,0 +1,20 @@
+html, body, #root { height: 100%; margin: 0; background: #0b0b0c; }
+body { overflow: hidden; }
+
+.stage { position: fixed; inset: 0; }
+.stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: #0b0b0c; }
+
+/* the one subtle thing the shell draws itself: a tiny variant tag, bottom-left, fades in on switch */
+.variant-tag {
+  position: fixed; left: 16px; bottom: 16px; z-index: 5;
+  padding: 6px 10px; border-radius: 999px;
+  font: 500 12px/1 -apple-system, BlinkMacSystemFont, 'Geist', system-ui, sans-serif; letter-spacing: -0.005em;
+  color: rgba(245, 245, 247, 0.78); background: rgba(20, 20, 22, 0.55);
+  -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%);
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.14), 0 6px 18px -8px rgba(0, 0, 0, 0.6);
+  pointer-events: none; user-select: none;
+}
+.variant-tag kbd { font: inherit; opacity: 0.55; margin-left: 6px; }
+
+/* DialKit: no saved versions on this site (no API option to turn them off) */
+.dialkit-versions-host { display: none !important; }

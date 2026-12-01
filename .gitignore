@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+# third-party reference screenshots: kept locally, not redistributed
+research/*.png
+research/mobbin/

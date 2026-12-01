@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T09:30:00Z",
+  "title": "Design System: Unbiased Trading",
+  "extensions": {
+    "colorMeta": {
+      "ground":          { "role": "neutral", "displayName": "Near-Black Ground", "canonical": "#0b0b0c", "tonalRamp": ["#0b0b0c", "#131315", "#1a1a1d", "#45454a", "#7f7f7b", "#a5a5a1", "#cfcfcb", "#ededea"] },
+      "ground-raise":    { "role": "neutral", "displayName": "Raised Ground", "canonical": "#131315" },
+      "ground-hover":    { "role": "neutral", "displayName": "Hover Ground", "canonical": "#1a1a1d" },
+      "hairline":        { "role": "neutral", "displayName": "Hairline", "canonical": "rgba(237, 237, 234, 0.08)" },
+      "hairline-strong": { "role": "neutral", "displayName": "Strong Hairline", "canonical": "rgba(237, 237, 234, 0.16)" },
+      "ink":             { "role": "neutral", "displayName": "Off-White Ink", "canonical": "#ededea" },
+      "ink-2":           { "role": "neutral", "displayName": "Grey Ink", "canonical": "#a5a5a1" },
+      "ink-3":           { "role": "neutral", "displayName": "Caption Grey", "canonical": "#7f7f7b" },
+      "ink-4":           { "role": "neutral", "displayName": "Shadow Grey (decorative only)", "canonical": "#45454a" },
+      "accent-green":    { "role": "primary", "displayName": "Terminal Green", "canonical": "#63d98d", "tonalRamp": ["oklch(25% 0.05 152)", "oklch(35% 0.08 152)", "oklch(48% 0.12 152)", "oklch(62% 0.15 152)", "oklch(72% 0.16 152)", "oklch(80% 0.15 152)", "oklch(88% 0.10 152)", "oklch(95% 0.04 152)"] },
+      "accent-amber":    { "role": "primary", "displayName": "Warm Amber (alternate accent)", "canonical": "#f0a945", "tonalRamp": ["oklch(25% 0.05 70)", "oklch(36% 0.08 70)", "oklch(50% 0.11 70)", "oklch(64% 0.14 70)", "oklch(72% 0.15 70)", "oklch(80% 0.14 70)", "oklch(88% 0.09 70)", "oklch(95% 0.04 70)"] },
+      "chart-up":        { "role": "chart", "displayName": "Chart Up (market mode only)", "canonical": "#58c47d" },
+      "chart-down":      { "role": "chart", "displayName": "Chart Down (market mode only)", "canonical": "#e1655c" }
+    },
+    "typographyMeta": {
+      "display":        { "displayName": "Display", "purpose": "Hero name in directions A and C." },
+      "display-fitted": { "displayName": "Display Fitted", "purpose": "Direction B's name, script-fitted to the measure; the only 600." },
+      "headline":       { "displayName": "Headline", "purpose": "Menu overlay section names." },
+      "lead":           { "displayName": "Lead", "purpose": "The one-liner under the name, 24-26ch." },
+      "body":           { "displayName": "Body", "purpose": "Base text." },
+      "ui":             { "displayName": "UI", "purpose": "Nav links, palette rows." },
+      "prompt":         { "displayName": "Prompt", "purpose": "The guest@unbiased:~$ whoami line." },
+      "control":        { "displayName": "Control", "purpose": "Button labels, lowercase mono." },
+      "label":          { "displayName": "Label", "purpose": "File-path section labels, nav clock, palette search." },
+      "caption":        { "displayName": "Caption", "purpose": "fig. captions and palette path hints." },
+      "micro":          { "displayName": "Micro", "purpose": "Key caps, palette footer, figure corner metadata." }
+    },
+    "shadows": [
+      { "name": "palette-lift", "value": "0 24px 64px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.4)", "purpose": "The command palette only; the page itself is flat." },
+      { "name": "palette-backdrop", "value": "background: rgba(5, 5, 6, 0.62); backdrop-filter: blur(3px)", "purpose": "Dims the page behind the palette." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "System ease for every transition and entrance." },
+      { "name": "control-transition", "value": "200ms ease-out", "purpose": "Button and link colour, border and press." },
+      { "name": "enter", "value": "opacity 0 -> 1, translateY(8px) -> 0, 800ms", "purpose": "Load-sequence settle for nav, copy, captions." },
+      { "name": "reveal", "value": "opacity 0 -> 1, translateY(14px) -> 0, 700ms", "purpose": "Once-only fade-up for sections below the fold." },
+      { "name": "decode", "value": "34-40ms per char, 380ms scramble, width-locked words", "purpose": "Hero name decodes once after the prompt types whoami." },
+      { "name": "cursor-blink", "value": "1.05s steps(1) x5", "purpose": "Prompt cursor blinks five times, then holds." },
+      { "name": "ascii-loop", "value": "20-30fps, paused off-screen and in hidden tabs", "purpose": "The one moving figure per screen." },
+      { "name": "reduced-motion", "value": "prefers-reduced-motion or data-motion=reduced", "purpose": "No typing, decode, blink or loop; figures render their finished still frame." }
+    ],
+    "breakpoints": [
+      { "name": "phone", "value": "720px" },
+      { "name": "tablet", "value": "960px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one primary action per hero (watch on youtube). Solid off-white, mono, lowercase, > caret.",
+      "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\"><span class=\"ds-caret\">&gt;</span>watch on youtube<span class=\"ds-tail\"></span></a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 20px 0 16px; border-radius: 6px; font: 450 14px/1 var(--font-mono, 'Geist Mono', ui-monospace, monospace); text-decoration: none; white-space: nowrap; cursor: pointer; border: 1px solid transparent; transition: background-color .2s cubic-bezier(0.16,1,0.3,1), border-color .2s cubic-bezier(0.16,1,0.3,1), transform .2s cubic-bezier(0.16,1,0.3,1); } .ds-btn .ds-caret { display: inline-block; transition: transform .25s cubic-bezier(0.16,1,0.3,1); } .ds-btn .ds-tail { display: inline-block; width: .55em; height: 1.05em; margin-left: -4px; background: currentColor; opacity: 0; transform: scaleY(.2); transition: opacity .15s, transform .2s cubic-bezier(0.16,1,0.3,1); } .ds-btn:hover .ds-caret { transform: translateX(3px); } .ds-btn:hover .ds-tail { opacity: 1; transform: scaleY(1); } .ds-btn:active { transform: translateY(1px); } .ds-btn:focus-visible { outline: 1.5px solid var(--accent, #63d98d); outline-offset: 3px; } .ds-btn-primary { background: var(--ink, #ededea); color: var(--bg, #0b0b0c); } .ds-btn-primary:hover { background: #ffffff; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action and every nav-row action. Hairline outline, accent caret.",
+      "html": "<a class=\"ds-btn-ghost\" href=\"#\"><span class=\"ds-caret\">&gt;</span>get the newsletter</a>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 20px 0 16px; border-radius: 6px; font: 450 14px/1 var(--font-mono, 'Geist Mono', ui-monospace, monospace); text-decoration: none; white-space: nowrap; background: transparent; color: var(--ink, #ededea); border: 1px solid var(--line-strong, rgba(237,237,234,.16)); transition: background-color .2s cubic-bezier(0.16,1,0.3,1), border-color .2s cubic-bezier(0.16,1,0.3,1), transform .2s; } .ds-btn-ghost .ds-caret { color: var(--accent, #63d98d); display: inline-block; transition: transform .25s cubic-bezier(0.16,1,0.3,1); } .ds-btn-ghost:hover { border-color: var(--ink-3, #7f7f7b); background: var(--bg-hover, #1a1a1d); } .ds-btn-ghost:hover .ds-caret { transform: translateX(3px); } .ds-btn-ghost:active { transform: translateY(1px); } .ds-btn-ghost:focus-visible { outline: 1.5px solid var(--accent, #63d98d); outline-offset: 3px; }"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "72px three-slot nav: mark + lowercase wordmark, lowercase links, ghost-small action.",
+      "html": "<header class=\"ds-nav\"><a class=\"ds-brand\" href=\"#\"><span class=\"ds-mark\">M</span>mounir</a><nav><a href=\"#\">about</a><a href=\"#\">content</a><a href=\"#\">learn</a></nav><a class=\"ds-join\" href=\"#\">join</a></header>",
+      "css": ".ds-nav { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 72px; padding: 0 24px; background: var(--bg, #0b0b0c); font: 400 14px/1 var(--font-sans, Geist, system-ui, sans-serif); } .ds-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink, #ededea); text-decoration: none; font: 500 15px/1 var(--font-sans, Geist, system-ui, sans-serif); letter-spacing: -0.01em; } .ds-mark { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 5px; border: 1px solid var(--line-strong, rgba(237,237,234,.16)); font: 500 13px/1 var(--font-mono, 'Geist Mono', monospace); } .ds-nav nav { display: flex; gap: 28px; } .ds-nav nav a { color: var(--ink-2, #a5a5a1); text-decoration: none; text-underline-offset: 6px; text-decoration-thickness: 1px; transition: color .18s; } .ds-nav nav a:hover { color: var(--ink, #ededea); text-decoration: underline; text-decoration-color: var(--ink-4, #45454a); } .ds-nav a:focus-visible { outline: 1.5px solid var(--accent, #63d98d); outline-offset: 3px; border-radius: 4px; } .ds-join { justify-self: end; display: inline-flex; align-items: center; height: 34px; padding: 0 12px; border-radius: 6px; border: 1px solid var(--line-strong, rgba(237,237,234,.16)); color: var(--ink, #ededea); text-decoration: none; font: 450 13px/1 var(--font-mono, 'Geist Mono', monospace); } .ds-join:hover { background: var(--bg-hover, #1a1a1d); border-color: var(--ink-3, #7f7f7b); }"
+    },
+    {
+      "name": "Prompt",
+      "kind": "custom",
+      "refersTo": "prompt",
+      "description": "The whoami line above the hero name: grey host, accent sigil, ink command, accent block cursor.",
+      "html": "<p class=\"ds-prompt\"><span class=\"ds-host\">guest@unbiased</span>:~<span class=\"ds-sigil\">$</span> <span class=\"ds-cmd\">whoami</span><span class=\"ds-cursor\"></span></p>",
+      "css": ".ds-prompt { margin: 0; font: 400 15px/1.5 var(--font-mono, 'Geist Mono', monospace); color: var(--ink-2, #a5a5a1); white-space: nowrap; } .ds-host { color: var(--ink-3, #7f7f7b); } .ds-sigil { color: var(--accent, #63d98d); } .ds-cmd { color: var(--ink, #ededea); } .ds-cursor { display: inline-block; width: .6em; height: 1.1em; margin-left: 2px; vertical-align: -.18em; background: var(--accent, #63d98d); animation: ds-blink 1.05s steps(1) 5; } @keyframes ds-blink { 50% { opacity: 0; } } @media (prefers-reduced-motion: reduce) { .ds-cursor { animation: none; } }"
+    },
+    {
+      "name": "Path Label and Figure Caption",
+      "kind": "custom",
+      "refersTo": "path-label",
+      "description": "The section label (~/path) and the honesty-bearing fig. caption every chart carries.",
+      "html": "<div class=\"ds-labels\"><p class=\"ds-path\">~/home</p><p class=\"ds-fig\"><b>fig.01</b> candles.txt <span>·</span> <span>synthetic data, illustrative</span></p></div>",
+      "css": ".ds-labels { display: grid; gap: 16px; } .ds-path { margin: 0; font: 400 13px/1.4 var(--font-mono, 'Geist Mono', monospace); color: var(--ink-3, #7f7f7b); } .ds-fig { margin: 0; display: flex; gap: 10px; flex-wrap: wrap; font: 400 12px/1.4 var(--font-mono, 'Geist Mono', monospace); color: var(--ink-3, #7f7f7b); } .ds-fig b { font-weight: 400; color: var(--ink-2, #a5a5a1); }"
+    },
+    {
+      "name": "Command Palette",
+      "kind": "custom",
+      "refersTo": "command-palette",
+      "description": "Direction A's signature: a cmd-K dialog of sections, each with its file path.",
+      "html": "<div class=\"ds-pal\"><div class=\"ds-pal-field\"><span class=\"ds-sigil\">$</span><input placeholder=\"cd ~/…  where to?\"></div><ul><li><a href=\"#\" class=\"is-sel\">Watch on YouTube <span>~/youtube</span></a></li><li><a href=\"#\">About <span>~/about</span></a></li><li><a href=\"#\">Learn: free and paid <span>~/learn</span></a></li></ul><div class=\"ds-pal-foot\"><span>↑↓ move</span><span>↵ open</span><span>esc close</span></div></div>",
+      "css": ".ds-pal { width: min(560px, 100%); background: var(--bg-raise, #131315); color: var(--ink, #ededea); border-radius: 12px; outline: 1px solid var(--line-strong, rgba(237,237,234,.16)); box-shadow: 0 24px 64px rgba(0,0,0,.55), 0 2px 8px rgba(0,0,0,.4); } .ds-pal-field { display: flex; align-items: center; gap: 10px; padding: 16px 18px; border-bottom: 1px solid var(--line, rgba(237,237,234,.08)); font: 400 15px/1 var(--font-mono, 'Geist Mono', monospace); } .ds-pal-field .ds-sigil { color: var(--accent, #63d98d); } .ds-pal-field input { flex: 1; background: none; border: 0; outline: none; color: var(--ink, #ededea); font: inherit; } .ds-pal-field input::placeholder { color: var(--ink-3, #7f7f7b); } .ds-pal ul { list-style: none; margin: 0; padding: 8px; } .ds-pal li a { display: flex; justify-content: space-between; gap: 16px; padding: 11px 12px; border-radius: 6px; text-decoration: none; font: 400 14px/1.2 var(--font-sans, Geist, system-ui, sans-serif); color: var(--ink-2, #a5a5a1); } .ds-pal li a span { font: 400 12px/1 var(--font-mono, 'Geist Mono', monospace); color: var(--ink-3, #7f7f7b); } .ds-pal li a:hover, .ds-pal li a.is-sel, .ds-pal li a:focus-visible { background: var(--bg-hover, #1a1a1d); color: var(--ink, #ededea); outline: none; } .ds-pal li a.is-sel span { color: var(--accent, #63d98d); } .ds-pal-foot { display: flex; gap: 16px; padding: 10px 18px; border-top: 1px solid var(--line, rgba(237,237,234,.08)); font: 400 11px/1 var(--font-mono, 'Geist Mono', monospace); color: var(--ink-3, #7f7f7b); }"
+    },
+    {
+      "name": "Key Cap",
+      "kind": "chip",
+      "refersTo": "key-cap",
+      "description": "Keyboard hint inside the nav command trigger.",
+      "html": "<button class=\"ds-cmd-btn\">jump to <span class=\"ds-kbd\">⌘K</span></button>",
+      "css": ".ds-cmd-btn { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 8px 0 10px; border: 1px solid var(--line, rgba(237,237,234,.08)); border-radius: 6px; background: none; cursor: pointer; font: 400 13px/1 var(--font-mono, 'Geist Mono', monospace); color: var(--ink-3, #7f7f7b); transition: border-color .2s, color .2s, background-color .2s; } .ds-cmd-btn:hover { color: var(--ink, #ededea); border-color: var(--line-strong, rgba(237,237,234,.16)); background: var(--bg-hover, #1a1a1d); } .ds-cmd-btn:focus-visible { outline: 1.5px solid var(--accent, #63d98d); outline-offset: 3px; } .ds-kbd { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 5px; border: 1px solid var(--line-strong, rgba(237,237,234,.16)); border-radius: 4px; font: 400 11px/1 var(--font-mono, 'Geist Mono', monospace); color: var(--ink-2, #a5a5a1); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Quiet Terminal",
+    "overview": "The site reads like a well-kept shell session belonging to someone who builds things: near-black ground, off-white type, a grey secondary voice, and exactly one coloured signal. Everything a trader would recognise from a terminal (a prompt, a cursor, file paths, figures drawn in characters) is present, but set with editorial calm rather than hacker theatre. Big, tight Geist carries the person; Geist Mono carries every label, number, control and drawing. Nothing glows, nothing rains, nothing ticks like a feed.\n\nOne shared world is expressed in three round-1 hero compositions that differ only in layout: A \"Terminal Calm\" (split, candles bleeding off the right edge, ⌘K palette), B \"Big Name\" (the name fitted edge to edge, an equity-curve band beneath, full-screen menu overlay, local clock in the nav), C \"Portrait\" (an ASCII portrait filed as a document beside the copy, a small breathing order book). Tokens, type, controls, captions and motion grammar are identical across all three; composition is the only variable.\n\nDensity is low and deliberate: one heading, one line, two actions, one figure per viewport. Depth is flat. Motion happens once on load and then a single ASCII piece keeps breathing.",
+    "keyCharacteristics": [
+      "Dark by default; `color-scheme: dark`, no light mode.",
+      "One accent, used as a signal (caret, sigil, cursor, the live end of a figure), never as fill.",
+      "Sans for the person, mono for the machine: labels, numbers, section names, buttons and ASCII are all Geist Mono.",
+      "Section labels are file paths (`~/home`, `~/proof`); figures are captioned `fig.NN name.txt · synthetic`.",
+      "Charts are drawn as text on canvas and labelled synthetic; red/green exists only inside them, and only as an option.",
+      "One moving ASCII piece per screen; everything else is still once the load sequence settles."
+    ],
+    "rules": [
+      { "name": "The One Signal Rule", "body": "One accent per page, green or amber, never both. It marks where the machine is \"live\" (a caret, a sigil, a pen head, a mid-price) and never fills a surface, a button or a heading.", "section": "colors" },
+      { "name": "The Red/Green Quarantine Rule", "body": "Chart Up and Chart Down never leave a canvas figure. Outside charts, positive and negative are not coloured at all.", "section": "colors" },
+      { "name": "The Decorative Grey Rule", "body": "Shadow Grey is for texture; anything a reader must read sits at Caption Grey or brighter.", "section": "colors" },
+      { "name": "The Machine Speaks Mono Rule", "body": "Labels, numbers, section names, buttons, captions, the clock and every ASCII glyph are Geist Mono. Headlines and sentences are never mono.", "section": "typography" },
+      { "name": "The Lowercase Controls Rule", "body": "Buttons, nav links and paths are lowercase (`watch on youtube`, `join`, `~/learn`). Title case is reserved for list items that name destinations (palette rows, menu items).", "section": "typography" },
+      { "name": "The Path Label Rule", "body": "Every section opens with exactly one file-path label (`~/home`, `~/proof`) in Caption Grey mono, at the section's top-left. It names the section; it never restates the headline or adds a slogan.", "section": "layout" },
+      { "name": "The Flat Page Rule", "body": "Nothing on the page itself casts a shadow. If a surface needs separation, give it a hairline or step it one tone up.", "section": "elevation" }
+    ],
+    "dos": [
+      "**Do** keep the accent to signals: sigils, carets, cursors, the live end of a figure, focus and selection.",
+      "**Do** label every section with one file path and caption every figure `fig.NN name.txt · synthetic…`.",
+      "**Do** draw charts as Geist Mono glyphs on canvas, default to mono colour, and say they are synthetic in the caption and the aria-label.",
+      "**Do** set the person in Geist (500, 600 only for a fitted name) and everything mechanical in Geist Mono.",
+      "**Do** keep readable text at Caption Grey (4.9:1) or brighter; Shadow Grey is texture.",
+      "**Do** let exactly one ASCII piece keep moving after load, and give it a finished still frame for reduced motion.",
+      "**Do** mark unconfirmed content visibly as a placeholder (`[surname]`, `[handle]`) in Caption Grey."
+    ],
+    "donts": [
+      "**Don't** use red, or green as a gain/loss colour, outside a chart (the green accent is a signal, not an up-colour), and don't use both accents on one page.",
+      "**Don't** fill a surface, heading or primary button with the accent.",
+      "**Don't** add Matrix rain, neon glow, fake P&L tickers, \"LIVE\" badges or anything that reads as a trade signal or a live feed.",
+      "**Don't** imply real performance: no returns, stats or subscriber counts that have not been supplied.",
+      "**Don't** put shadows on page elements; the palette is the only lifted surface.",
+      "**Don't** run two moving figures in one viewport.",
+      "**Don't** set headlines or sentences in mono, or labels and numbers in sans."
+    ]
+  }
+}

@@ -1,0 +1,306 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "A-desktop-amber.dc.html": {
+      "h": 900,
+      "title": "A · 1440 · amber",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    },
+    "A-mobile-amber.dc.html": {
+      "h": 771,
+      "title": "A · 390 · amber",
+      "w": 390,
+      "x": 3510,
+      "y": 0
+    },
+    "A-mobile-green.dc.html": {
+      "h": 771,
+      "title": "A · 390 · green",
+      "w": 390,
+      "x": 3040,
+      "y": 0
+    },
+    "B-desktop-amber.dc.html": {
+      "h": 900,
+      "title": "B · 1440 · amber",
+      "w": 1440,
+      "x": 1520,
+      "y": 1320
+    },
+    "B-desktop-green.dc.html": {
+      "h": 900,
+      "title": "B · 1440 · green",
+      "w": 1440,
+      "x": 0,
+      "y": 1320
+    },
+    "B-mobile-amber.dc.html": {
+      "h": 712,
+      "title": "B · 390 · amber",
+      "w": 390,
+      "x": 3510,
+      "y": 1320
+    },
+    "B-mobile-green.dc.html": {
+      "h": 712,
+      "title": "B · 390 · green",
+      "w": 390,
+      "x": 3040,
+      "y": 1320
+    },
+    "C-desktop-amber.dc.html": {
+      "h": 900,
+      "title": "C · 1440 · amber",
+      "w": 1440,
+      "x": 1520,
+      "y": 2640
+    },
+    "C-desktop-green.dc.html": {
+      "h": 900,
+      "title": "C · 1440 · green",
+      "w": 1440,
+      "x": 0,
+      "y": 2640
+    },
+    "C-mobile-amber.dc.html": {
+      "h": 1084,
+      "title": "C · 390 · amber",
+      "w": 390,
+      "x": 3510,
+      "y": 2640
+    },
+    "C-mobile-green.dc.html": {
+      "h": 1084,
+      "title": "C · 390 · green",
+      "w": 390,
+      "x": 3040,
+      "y": 2640
+    },
+    "D-paper.dc.html": {
+      "h": 900,
+      "title": "✅ D · Working paper · neon",
+      "w": 1440,
+      "x": 0,
+      "y": 4144
+    },
+    "E-field.dc.html": {
+      "h": 900,
+      "title": "✅ E · Graph paper · neon",
+      "w": 1440,
+      "x": 1520,
+      "y": 4144
+    },
+    "F-tui.dc.html": {
+      "h": 900,
+      "title": "F · TUI · neon",
+      "w": 1440,
+      "x": 3040,
+      "y": 4144
+    },
+    "G-mac.dc.html": {
+      "h": 900,
+      "title": "✅ G · macOS terminal · neon",
+      "w": 1440,
+      "x": 4560,
+      "y": 4144
+    },
+    "H-grid.dc.html": {
+      "h": 900,
+      "title": "✅ H · Character grid · neon",
+      "w": 1440,
+      "x": 6080,
+      "y": 4144
+    },
+    "Main.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "title": "✅ A · 1440 · green",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "A-home.dc.html": {
+      "h": 7439,
+      "title": "A · Homepage · Terminal Calm",
+      "w": 1440,
+      "x": 0,
+      "y": 5644,
+      "is_interactive": true
+    },
+    "D-home.dc.html": {
+      "h": 6160,
+      "title": "D · Homepage · Working paper",
+      "w": 1440,
+      "x": 1520,
+      "y": 5644
+    },
+    "E-home.dc.html": {
+      "h": 7980,
+      "title": "E · Homepage · Graph paper",
+      "w": 1440,
+      "x": 3040,
+      "y": 5644
+    },
+    "G-home.dc.html": {
+      "h": 7160,
+      "title": "G · Homepage · macOS terminal",
+      "w": 1440,
+      "x": 4560,
+      "y": 5644
+    },
+    "H-home.dc.html": {
+      "h": 6870,
+      "title": "H · Homepage · Character grid",
+      "w": 1440,
+      "x": 6080,
+      "y": 5644
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-01T02:09:07Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "noteOrder": [
+    "tA",
+    "tB",
+    "tC",
+    "nA",
+    "nB",
+    "nC",
+    "nQ",
+    "tR2",
+    "nR2",
+    "shape-f9z3nn",
+    "tHome",
+    "nHome"
+  ],
+  "notes": {
+    "nA": {
+      "fill": "gray",
+      "size": 24,
+      "text": "The brief's wireframe. `whoami` returns the name; ASCII candles draw in on the right, older candles fading back, one new candle every few seconds. ⌘K opens a command menu.\n\nDraws on: Ambroise (whoami, file paths, ⌘K), Helio (one ASCII object right), Kern (fig captions).\n\n+ Lowest risk, most legible\n− Most familiar layout; the chart reads a little 'tool'",
+      "w": 440,
+      "x": 3980,
+      "y": 0
+    },
+    "nB": {
+      "fill": "green",
+      "size": 24,
+      "text": "The name is the hero, set edge to edge. A thin equity curve draws underneath like a pen line. Dubai clock in the nav; menu opens full-screen.\n\nDraws on: Snellenberg (scale, menu overlay, local time), metic. (name as headline), ElevenLabs (one art band).\n\n+ Most memorable and calmest: one thin moving band\n− Most sensitive to the brand-name decision",
+      "w": 440,
+      "x": 3980,
+      "y": 1320
+    },
+    "nC": {
+      "fill": "gray",
+      "size": 24,
+      "text": "A face first: a still ASCII portrait filed like a document. It resolves into the photo where the cursor enters (halftone variant in the live page). A small order book is the only thing that moves.\n\nDraws on: 007 Halftone Branding, Kern, karpathy.ai.\n\n+ Most human, builds trust fastest\n− Needs a real low-key photo; the busiest of the three\n\nPhoto is a stock placeholder.",
+      "w": 440,
+      "x": 3980,
+      "y": 2640
+    },
+    "nQ": {
+      "fill": "orange",
+      "text": "Open for Mounir: brand name (Mounir / Goshawk / Unbiased Trading) and surname; domain; YouTube, newsletter and social URLs (placeholders here); a photo for C; green or amber; grey or red/green candles; OK to show 'Dubai'?\n\nAll chart data is synthetic. Motion lives in the live HTML builds.",
+      "w": 420,
+      "x": 4500,
+      "y": 0
+    },
+    "nR2": {
+      "fill": "green",
+      "size": 24,
+      "text": "Round 2, desktop only, accent #39FF14 (a colour tweak on each frame).\n\nD · Working paper: the hero as page one of a quant research paper. Name as title, the one-liner as abstract, fig. 1 as the chart, the buttons under 'start here'. Most credible, karpathy-calm.\n\nE · Graph paper: after craft.wild.as. An equity curve as a mass of square cells on chart paper, dissolving into strays; the neon column is today. Most striking.\n\nF · TUI: the site as a calm terminal app. File-tree nav, whoami, a plotted chart, keyboard menu (y / n), Dubai clock in the status bar. Most 'builder'; closest to hacker cosplay, so it stays quiet.\n\nAll chart data synthetic. Links are placeholders.\n\nG · macOS terminal: the whole hero is one frosted-glass Terminal window, centred on a scenic desktop wallpaper (supplied mountain photo; confirm its licence before launch). The translucent menu bar is the site nav, with Dubai time. whoami prints the name in a pixel font; open offers y / n.\n\nH · Character grid: after ertdfgcvb.xyz. The whole page is one monospace grid. Content sits in ruled text columns (Start here:, Site:, Built:, Plot:), and big extruded ASCII candlesticks fill every empty cell, each face shaded by its own letter pair. Live, the candles would turn and rebuild on click.",
+      "w": 460,
+      "x": 7600,
+      "y": 4144
+    },
+    "shape-f9z3nn": {
+      "kind": "line",
+      "x": 39,
+      "x2": 199,
+      "y": -106,
+      "y2": -106
+    },
+    "tA": {
+      "kind": "title1",
+      "maxW": 3900,
+      "text": "A · Terminal Calm",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "tB": {
+      "kind": "title1",
+      "maxW": 3900,
+      "text": "B · Big Name  (recommended)",
+      "w": 240,
+      "x": 0,
+      "y": 1020
+    },
+    "tC": {
+      "kind": "title1",
+      "maxW": 3900,
+      "text": "C · Portrait",
+      "w": 240,
+      "x": 0,
+      "y": 2340
+    },
+    "tR2": {
+      "kind": "title1",
+      "maxW": 7500,
+      "text": "Round 2 · neon green · D Working paper · E Graph paper · F TUI · G macOS terminal · H Character grid",
+      "w": 240,
+      "x": 0,
+      "y": 3844
+    },
+    "tHome": {
+      "kind": "title1",
+      "maxW": 7500,
+      "text": "Homepages · built out from the ✅ heroes",
+      "w": 240,
+      "x": 0,
+      "y": 5344
+    },
+    "nHome": {
+      "fill": "orange",
+      "size": 24,
+      "w": 460,
+      "x": 7600,
+      "y": 5644,
+      "text": "Full desktop homepages, sections in the brief's order: hero, proof, about, building, content, learn, partners, tools, writing, newsletter, contact, footer.\n\nEverything in [brackets] waits on Mounir: stats, timeline dates, video and post titles, tools, links, the 'worked with' list (to confirm). The about photo is a stock placeholder, not Mounir. All charts are synthetic, and every footer carries the risk disclaimer.\n\nEvery homepage has hover, press and focus states: use Play to try them. A also has hover reveals on the hero chart and portrait."
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "A-desktop-amber.dc.html",
+    "A-mobile-green.dc.html",
+    "A-mobile-amber.dc.html",
+    "B-desktop-green.dc.html",
+    "B-desktop-amber.dc.html",
+    "B-mobile-green.dc.html",
+    "B-mobile-amber.dc.html",
+    "C-desktop-green.dc.html",
+    "C-desktop-amber.dc.html",
+    "C-mobile-green.dc.html",
+    "C-mobile-amber.dc.html",
+    "D-paper.dc.html",
+    "E-field.dc.html",
+    "F-tui.dc.html",
+    "G-mac.dc.html",
+    "H-grid.dc.html",
+    "A-home.dc.html",
+    "D-home.dc.html",
+    "E-home.dc.html",
+    "G-home.dc.html",
+    "H-home.dc.html"
+  ],
+  "pages": [],
+  "title": "Unbiased Trading — Hero Round 1"
+}
